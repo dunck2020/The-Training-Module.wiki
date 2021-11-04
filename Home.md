@@ -39,3 +39,4 @@ This is often used when you do not want to worry about a schema or how all of th
 ## Get Started With MongoDB
 In order to get started using MongoDB, you have to first sign up for a free account.  For this demonstration we will be using the default option of MongoDB Atlas, so you just have to fill in your email, name, and password, then click on the checkbox to confirm that 
 ![MongoDB Home page](https://www.mongodb.com/)
+[Tutorial to set up a free MongoDB Atlas account and database](https://www.screencast.com/t/PCm6Ru2gJt3O)
