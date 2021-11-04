@@ -6,7 +6,7 @@ October 2021
 ***
 
 We will show you how to get started using MongoDB with a C# console application in Microsoft Visual Studio.  Then we will provide a demonstration for creating CRUD functions in your new application.  This will be for intermediate developers who have some knowledge of C#, but can be new to MongoDB.
-[Click here for a tutorial on MongoDB Atlas](https://www.screencast.com/t/PCm6Ru2gJt3O)
+
 
 
 ## Table of Contents
@@ -37,3 +37,4 @@ A document database usually has one object contained in one table and the databa
 This is often used when you do not want to worry about a schema or how all of the table relate to each other.  It can also be much more intuitive for developers due to the single table instead of needing to understand how the database is put together.
 
 ## Get Started With MongoDB
+[Click here for a tutorial on MongoDB Atlas](https://www.screencast.com/t/PCm6Ru2gJt3O)
