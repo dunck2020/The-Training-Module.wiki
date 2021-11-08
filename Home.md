@@ -81,7 +81,7 @@ public MongoConnect(string databaseName, string connectionString){}
 Now we need to use MongoClient named dbClient to create a new MongoClient in our constructor
 
 
-and for our interface we will need to set db = dbClient.getDatabase(databaseName).  To recap, our constructor should be...
+and for our interface we will need to set db = dbClient.getDatabase(databaseName).  Our constructor should look like...
 
 
 
