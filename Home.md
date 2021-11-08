@@ -47,6 +47,26 @@ At this point you should have a project in your organization on your new account
 
 Finally we have created a cluster, but we do need to set-up database access, this is located on the left side of the screen under the "Security" heading.  After you select "Database Access" you will need to press the "Add New Database User" button.  We want to keep the authentication method as password and add a user name and password.  You do not need to worry about anything else on the add new database user section, you can just click on the "Add User" button.  Now that we have a user, we need to select "Network Access", which is located under "Database Access" on the left side of the screen.  When you click on "Network Access" you will be prompted to add an IP address.  After choosing "Add IP Address" you should see a pop-up window that allows you to "Add Current IP Address".  Click confirm and we should be set-up and ready to use MongoDB!
 
+## Set-up Visual Studio
+
+To start this section you should open Visual Studio and choose to create a new project.  We will be creating a C# Console Application, so you can type Console Application into the "Search for templates" search bar to find the correct template.  We chose to name our new project MongoDemo while keeping all other fields set to their default.
+
+
+At this point we want to install a couple things using the NuGet Package Manager. At the top of the window you should select "Tools", it is between "Analyze" and "Extensions", and then scroll down to "NuGet Package Manager".  When you hover over it you should see a "Manage NuGet Packages for Solution..." button, which will bring up a new window.  Select browse from the upper left, and type in "MongoDB.driver".  Select the option MongoDB.driver and on the right side you will have to click on the checkbox labeled "Project", then click install.  You will have to agree to a few things, but it should install in no time at all.
+
+Now that you have MongoDB.driver installed you need to put a couple using statements into the project.  In the program.cs file include the "using MongoDB.driver;" and "using MongoDB.BSON;" statements at the beginning of the code.
+
+After that we can delete the initial "Hello World" line and replace it with a couple constants.  These constants are 'const string DATABASE_NAME = "myFirstMongoDatabase";' and "const string CONNECTION_STRING =".  To get your connection string name we have to get back into our MongoDB account.  The default view should be of the cluster that we created, but you may need to go back to "Databases" which is located under "Deployment", and click on the "Connect" button.  We should choose the second option, titled "Connect you application, and select the copy button under "Add your connection string into your application code".  This is what we want to put as our CONNECTION_STRING = line, so the line of code should look like 'const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";'.
+YourUserName should be your actual username for MongoDB, but you will need to replace <password> with your actual password. You will also need to replace myFirstDatabase with you cluster name, we suggested the name DemoCluster.  We do need a third constant in our code and that will be 'const string COLLECTION_NAME = "people"'.
+
+This is what you should have thus far...
+
+const string DATABASE_NAME = "myFirstMongoDatabase";
+
+const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";
+
+const string COLLECTION_NAME = "people"
+
 
 ![MongoDB Home page](https://www.mongodb.com/)
 [Tutorial to set up a free MongoDB Atlas account and database](https://www.screencast.com/t/PCm6Ru2gJt3O)
