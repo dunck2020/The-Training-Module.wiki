@@ -56,16 +56,85 @@ At this point we want to install a couple things using the NuGet Package Manager
 
 Now that you have MongoDB.driver installed you need to put a couple using statements into the project.  In the program.cs file include the "using MongoDB.driver;" and "using MongoDB.BSON;" statements at the beginning of the code.
 
-After that we can delete the initial "Hello World" line and replace it with a couple constants.  These constants are 'const string DATABASE_NAME = "myFirstMongoDatabase";' and "const string CONNECTION_STRING =".  To get your connection string name we have to get back into our MongoDB account.  The default view should be of the cluster that we created, but you may need to go back to "Databases" which is located under "Deployment", and click on the "Connect" button.  We should choose the second option, titled "Connect you application, and select the copy button under "Add your connection string into your application code".  This is what we want to put as our CONNECTION_STRING = line, so the line of code should look like 'const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";'.
+After that we can delete the initial "Hello World" line and replace it with a couple constants.  These constants are 'const string DATABASE_NAME = "myFirstMongoDatabase";' and "const string CONNECTION_STRING =".  To get your connection string name we have to get back into our MongoDB account.  The default view should be of the cluster that we created, but you may need to go back to "Databases" which is located under "Deployment", and click on the "Connect" button.  We should choose the second option, titled "Connect you application", and select the copy button under "Add your connection string into your application code".  This is what we want to put as our CONNECTION_STRING = line, so the line of code should look like 'const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";'.
 YourUserName should be your actual username for MongoDB, but you will need to replace <password> with your actual password. You will also need to replace myFirstDatabase with you cluster name, we suggested the name DemoCluster.  We do need a third constant in our code and that will be 'const string COLLECTION_NAME = "people"'.
 
-This is what you should have thus far...
+These are the constants in our main method thus far...
 
 const string DATABASE_NAME = "myFirstMongoDatabase";
 
-const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";
+const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/DemoCluster?retryWrites=true&w=majority";
 
 const string COLLECTION_NAME = "people"
+
+
+## Connecting and Using Our Application
+
+Now we need to create a class called "MongoConnect".  Within this class we can take advantage of a private interface called IMongoDatabase and name it db.  Then we need a constructor which we need to pass a string called databaseName and a string called connectionString.  This is what it should look like...
+
+public class MongoConnect()
+
+private IMongoDatabase db;
+
+public MongoConnect(string databaseName, string connectionString){}
+
+Now we need to use MongoClient named dbClient to create a new MongoClient in our constructor
+
+
+and for our interface we will need to set db = dbClient.getDatabase(databaseName).  To recap, our constructor should be...
+
+
+
+public MongoConnect(string databaseName, string connectionString)
+
+{
+
+MongoClient dbClient = new MongoClient(connectionString)
+
+db = dbClient.getDatabase(databaseName)
+
+}
+
+Finally we need to connect our code and create our database.  Back to where we first created our constants we need to use our MongoConnect constructor.  If we call MongoConnect DemoMongoDB we can set it to a new MongoConnect giving it the parameters DATABASE_NAME and CONNECTION_STRING.  That should be right under the constants and look like...
+
+MongoConnect DemoMongoDB = new MongoConnect(DATABASE_NAME, CONNECTION_STRING)
+
+## Adding a Person to Our Database
+
+We will do this by first adding a simple public class underneath our latest class named Person. Give it a public string for FirstName and a public string for LastName.  Then we can go back to the main method and add them with
+
+ Person person = new Person(FirstName= "Jenny", LastName="Banana");
+
+In order to write them to the database we need to create a new void method under our MongoConnect constuctor, named CreateRecord.  We need to pass a parameter for the string collectionName and an object that we will name record.  Inside the method we will have to set a variable called collection to db.getcollection<BsonDocument>(collectionName) and another variable named bsonDoc set to record.ToBsonDocument().  It seems like a good idea to put in a console.writeline here, we just said "inserting document", that way we can see something when we run the program.  Then we need to add it to our collection with collection.insertOne(BsonDoc).  This is what you should have...
+
+public void CreateRecord(string collectionName, object record)
+
+{
+
+var collection = db.getCollection<BsonDocument>(collectionName);
+
+var bsonDoc = record.BsonDocument;
+
+console.writeline("Inserting Document");
+
+collection.insertOne(BsonDoc);
+
+console.writeline("Document Inserted");
+
+}
+
+All that is left is to add some code to our main method so that we will create records.  To do this we need to go back to our main method and add
+
+demoMongoDb.CreateRecord(COLLECTION_NAME, person);
+
+When you run the code it may not look like much but if you refresh your MongoDB, you should have a person named Jenny Banana in your database. 
+
+
+
+
+
+
+
 
 
 ![MongoDB Home page](https://www.mongodb.com/)
