@@ -96,7 +96,7 @@ Finally we need to connect our code and create our database.  Back to where we f
 
 MongoConnect DemoMongoDB = new MongoConnect(DATABASE_NAME, CONNECTION_STRING)
 
-## Adding a Person to Our Database
+## Adding a Person to Your Database
 
 We will do this by first adding a simple public class underneath our latest class named Person. Give it a public string for FirstName and a public string for LastName.  Then we can go back to the main method and add them with
 
