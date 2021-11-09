@@ -129,3 +129,5 @@ When you run the code it may not look like much but if you refresh your MongoDB,
 
 
 [Bonus CRUD Functions](https://www.screencast.com/t/UywSrSQd)
+
+## Join us for a live [Kahoot!](https://kahoot.it/) game
