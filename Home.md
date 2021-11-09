@@ -127,12 +127,4 @@ demoMongoDb.CreateRecord(COLLECTION_NAME, person);
 When you run the code it may not look like much but if you refresh your MongoDB, you should have a person named Jenny Banana in your database. 
 
 
-
-
-
-
-
-
-
-![MongoDB Home page](https://www.mongodb.com/)
-[Tutorial to set up a free MongoDB Atlas account and database](https://www.screencast.com/t/PCm6Ru2gJt3O)
+[Bonus CRUD Functions](https://www.screencast.com/t/UywSrSQd)
