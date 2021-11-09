@@ -52,6 +52,7 @@ At this point you should have a project in your organization on your new account
 Finally we have created a cluster, but we do need to set-up database access, this is located on the left side of the screen under the "Security" heading.  After you select "Database Access" you will need to press the "Add New Database User" button.  We want to keep the authentication method as password and add a user name and password.  You do not need to worry about anything else on the add new database user section, you can just click on the "Add User" button.  Now that we have a user, we need to select "Network Access", which is located under "Database Access" on the left side of the screen.  When you click on "Network Access" you will be prompted to add an IP address.  After choosing "Add IP Address" you should see a pop-up window that allows you to "Add Current IP Address".  Click confirm and we should be set-up and ready to use MongoDB!
 
 ## Set-up Visual Studio
+[Tutorial to set up Visual Studio](https://www.screencast.com/t/alV0aAb2)
 
 To start this section you should open Visual Studio and choose to create a new project.  We will be creating a C# Console Application, so you can type Console Application into the "Search for templates" search bar to find the correct template.  We chose to name our new project MongoDemo while keeping all other fields set to their default.
 
