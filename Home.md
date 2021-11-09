@@ -37,7 +37,8 @@ A document database usually has one object contained in one table and the databa
 This is often used when you do not want to worry about a schema or how all of the table relate to each other.  It can also be much more intuitive for developers due to the single table instead of needing to understand how the database is put together.
 
 ## Get Started With MongoDB
-![MongoDB Home page](https://www.mongodb.com/)
+[MongoDB Homepage](https://www.mongodb.com/cloud/atlas)
+
 [Tutorial to set up a free MongoDB Atlas account and database](https://www.screencast.com/t/PCm6Ru2gJt3O)
 
 In order to get started using MongoDB, you have to first sign up for a free account.  To navigate to MongoDB, search for "MongoDB Cloud" and the first result should be MongoDB Atlas. When you select this link you will be sent to their home page and you should see an option to "Start Free", from here you will have to fill in your email and choose a password.  They will ask for your name and you will have to agree to their terms and privacy policy before they send you to your new MongoDB account.
