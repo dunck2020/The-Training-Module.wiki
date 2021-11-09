@@ -1,20 +1,12 @@
 # Welcome to our MongoDB Set-up Tutorial
 
-### By Tom Farrer & John Dunckel 
+By Tom Farrer & John Dunckel 
 October 2021
 
 ***
 
 We will show you how to get started using MongoDB with a C# console application in Microsoft Visual Studio.  Then we will provide a demonstration for creating CRUD functions in your new application.  This will be for intermediate developers who have some knowledge of C#, but can be new to MongoDB.
 Click here for a Video Walk-through
-
-
-## Table of Contents
-Learning Objectives 
-
-Document Databases & Relational Databases
-
-Get Started With MongoDB
 
 ## Learning Objectives
 
