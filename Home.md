@@ -54,14 +54,14 @@ At this point we want to install a couple things using the NuGet Package Manager
 
 Now that you have MongoDB.driver installed you need to put a couple using statements into the project.  In the program.cs file include the "using MongoDB.driver;" and "using MongoDB.BSON;" statements at the beginning of the code.
 
-After that we can delete the initial "Hello World" line and replace it with a couple constants.  These constants are 'const string DATABASE_NAME = "myFirstMongoDatabase";' and "const string CONNECTION_STRING =".  To get your connection string name we have to get back into our MongoDB account.  The default view should be of the cluster that we created, but you may need to go back to "Databases" which is located under "Deployment", and click on the "Connect" button.  We should choose the second option, titled "Connect you application", and select the copy button under "Add your connection string into your application code".  This is what we want to put as our CONNECTION_STRING = line, so the line of code should look like 'const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";'.
-YourUserName should be your actual username for MongoDB, but you will need to replace <password> with your actual password. You will also need to replace myFirstDatabase with you cluster name, we suggested the name DemoCluster.  We do need a third constant in our code and that will be 'const string COLLECTION_NAME = "people"'.
+After that we can delete the initial "Hello World" line and replace it with a couple constants.  These constants are 'const string DATABASE_NAME = "myFirstMongoDatabase";' and "const string CONNECTION_STRING =".  To get your connection string name we have to get back into our MongoDB account.  The default view should be of the cluster that we created, but you may need to go back to "Databases" which is located under "Deployment", and click on the "Connect" button.  We should choose the second option, titled "Connect you application", and select the copy button under "Add your connection string into your application code".  This is what we want to put as our CONNECTION_STRING = line, so the line of code should look like 'const string CONNECTION_STRING = "mongodb+srv://_YourUserName_:_password_@demoCluster.en6pi.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";'.
+YourUserName should be your actual username for MongoDB, but you will need to replace password with your actual password. You will also need to replace myFirstDatabase with you cluster name, we suggested the name DemoCluster.  We do need a third constant in our code and that will be 'const string COLLECTION_NAME = "people"'.
 
 These are the constants in our main method thus far...
 
 _**_const string DATABASE_NAME = "myFirstMongoDatabase";_**_
 
-_**_const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/DemoCluster?retryWrites=true&w=majority";_**_
+_**_const string CONNECTION_STRING = "mongodb+srv://_YourUserName_:_password_@demoCluster.en6pi.mongodb.net/DemoCluster?retryWrites=true&w=majority";_**_
 
 _**_const string COLLECTION_NAME = "people"_**_
 
