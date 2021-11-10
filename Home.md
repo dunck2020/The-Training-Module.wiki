@@ -70,11 +70,11 @@ _**_const string COLLECTION_NAME = "people"_**_
 
 Now we need to create a class called "MongoConnect".  Within this class we can take advantage of a private interface called IMongoDatabase and name it db.  Then we need a constructor which we need to pass a string called databaseName and a string called connectionString.  This is what it should look like...
 
-__**public class MongoConnect()**__
+___**public class MongoConnect()**___
 
-__**private IMongoDatabase db;**__
+___**private IMongoDatabase db;**___
 
-__**public MongoConnect(string databaseName, string connectionString){}**__
+___**public MongoConnect(string databaseName, string connectionString){}**___
 
 Now we need to use MongoClient named dbClient to create a new MongoClient in our constructor
 
