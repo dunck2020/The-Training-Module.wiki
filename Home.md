@@ -5,7 +5,7 @@ October 2021
 
 ***
 
-We will show you how to get started using MongoDB with a C# console application in Microsoft Visual Studio.  Then we will provide a demonstration for creating CRUD functions in your new application.  This will be for intermediate developers who have some knowledge of C#, but can be new to MongoDB.
+We will show you how to get started using MongoDB with a C# console application in Microsoft Visual Studio.  Then we will provide a demonstration for creating CRUD functions in your new application.  This will be for intermediate developers who have some knowledge of C#, but can be new to MongoDB.  We will be looking at MongoDB Atlas, which is a cloud based document database storage solution.  Some advantages of using a could based database are we can can use it for free and we do not need to maintain or have a server.  If this was for a commercial enterprise we would likely want to upgrade our MongoDB accounts, but for what we need it for today, free is great. 
 
 ## Learning Objectives
 
@@ -59,22 +59,22 @@ YourUserName should be your actual username for MongoDB, but you will need to re
 
 These are the constants in our main method thus far...
 
-const string DATABASE_NAME = "myFirstMongoDatabase";
+_**_const string DATABASE_NAME = "myFirstMongoDatabase";_**_
 
-const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/DemoCluster?retryWrites=true&w=majority";
+_**_const string CONNECTION_STRING = "mongodb+srv://YourUserName:<password>@demoCluster.en6pi.mongodb.net/DemoCluster?retryWrites=true&w=majority";_**_
 
-const string COLLECTION_NAME = "people"
+_**_const string COLLECTION_NAME = "people"_**_
 
 
 ## Connecting and Using Our Application
 
 Now we need to create a class called "MongoConnect".  Within this class we can take advantage of a private interface called IMongoDatabase and name it db.  Then we need a constructor which we need to pass a string called databaseName and a string called connectionString.  This is what it should look like...
 
-public class MongoConnect()
+__**public class MongoConnect()**__
 
-private IMongoDatabase db;
+__**private IMongoDatabase db;**__
 
-public MongoConnect(string databaseName, string connectionString){}
+__**public MongoConnect(string databaseName, string connectionString){}**__
 
 Now we need to use MongoClient named dbClient to create a new MongoClient in our constructor
 
@@ -83,47 +83,47 @@ and for our interface we will need to set db = dbClient.getDatabase(databaseName
 
 
 
-public MongoConnect(string databaseName, string connectionString)
+_**public MongoConnect(string databaseName, string connectionString)**_
 
-{
+_**{**_
 
-MongoClient dbClient = new MongoClient(connectionString)
+_**MongoClient dbClient = new MongoClient(connectionString)**_
 
-db = dbClient.getDatabase(databaseName)
+_**db = dbClient.getDatabase(databaseName)**_
 
-}
+_**}**_
 
 Finally we need to connect our code and create our database.  Back to where we first created our constants we need to use our MongoConnect constructor.  If we call MongoConnect DemoMongoDB we can set it to a new MongoConnect giving it the parameters DATABASE_NAME and CONNECTION_STRING.  That should be right under the constants and look like...
 
-MongoConnect DemoMongoDB = new MongoConnect(DATABASE_NAME, CONNECTION_STRING)
+_**MongoConnect DemoMongoDB = new MongoConnect(DATABASE_NAME, CONNECTION_STRING)**_
 
 ## Adding a Person to Your Database
 
 We will do this by first adding a simple public class underneath our latest class named Person. Give it a public string for FirstName and a public string for LastName.  Then we can go back to the main method and add them with
 
- Person person = new Person(FirstName= "Jenny", LastName="Banana");
+_** Person person = new Person(FirstName= "Jenny", LastName="Banana");**_
 
 In order to write them to the database we need to create a new void method under our MongoConnect constuctor, named CreateRecord.  We need to pass a parameter for the string collectionName and an object that we will name record.  Inside the method we will have to set a variable called collection to db.getcollection<BsonDocument>(collectionName) and another variable named bsonDoc set to record.ToBsonDocument().  It seems like a good idea to put in a console.writeline here, we just said "inserting document", that way we can see something when we run the program.  Then we need to add it to our collection with collection.insertOne(BsonDoc).  This is what you should have...
 
-public void CreateRecord(string collectionName, object record)
+_**public void CreateRecord(string collectionName, object record)**_
 
-{
+_**{**_
 
-var collection = db.getCollection<BsonDocument>(collectionName);
+_**var collection = db.getCollection<BsonDocument>(collectionName);**_
 
-var bsonDoc = record.BsonDocument;
+_**var bsonDoc = record.BsonDocument;**_
 
-console.writeline("Inserting Document");
+_**console.writeline("Inserting Document");**_
 
-collection.insertOne(BsonDoc);
+_**collection.insertOne(BsonDoc);**_
 
-console.writeline("Document Inserted");
+_**console.writeline("Document Inserted");**_
 
-}
+_**}**_
 
 All that is left is to add some code to our main method so that we will create records.  To do this we need to go back to our main method and add
 
-demoMongoDb.CreateRecord(COLLECTION_NAME, person);
+_**demoMongoDb.CreateRecord(COLLECTION_NAME, person);**_
 
 When you run the code it may not look like much but if you refresh your MongoDB, you should have a person named Jenny Banana in your database. 
 
