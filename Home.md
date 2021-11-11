@@ -101,7 +101,7 @@ _**MongoConnect DemoMongoDB = new MongoConnect(DATABASE_NAME, CONNECTION_STRING)
 
 We will do this by first adding a simple public class underneath our latest class named Person. Give it a public string for FirstName and a public string for LastName.  Then we can go back to the main method and add them with
 
-_** Person person = new Person(FirstName= "Jenny", LastName="Banana");**_
+**_Person person = new Person(FirstName= "Jenny", LastName="Banana");_**
 
 In order to write them to the database we need to create a new void method under our MongoConnect constuctor, named CreateRecord.  We need to pass a parameter for the string collectionName and an object that we will name record.  Inside the method we will have to set a variable called collection to db.getcollection<BsonDocument>(collectionName) and another variable named bsonDoc set to record.ToBsonDocument().  It seems like a good idea to put in a console.writeline here, we just said "inserting document", that way we can see something when we run the program.  Then we need to add it to our collection with collection.insertOne(BsonDoc).  This is what you should have...
 
